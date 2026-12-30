@@ -1,7 +1,7 @@
 # Shaping evals
 
 Use the [whiteboard exercise](opening-a-whiteboard-session/) for a fresh investigation
-in a frozen project. Use the [planning cases](preparing-a-technical-plan/cases.jsonl) with the
+in an Amp project. Use the [planning cases](preparing-a-technical-plan/cases.jsonl) with the
 [Claude runner](../../../runners/claude-code/) for fixture-based trials.
 The following Amp exercises isolate decisions on either side of delegation.
 

@@ -1,19 +1,50 @@
 # Agent configuration evals
 
-Test how skills and agents help engineers work in unfamiliar codebases. Can you make a design decision from [Shaping's opening message](evals/skills/shaping/opening-a-whiteboard-session/) alone?
+Evaluations for comparing how coding assistants handle the same software engineering tasks with different skills, agents or models.
 
-[Evals](evals/) define the task, [datasets](datasets/) supply examples and [projects](projects/) provide the code. [Runners](runners/) execute the evals. Keep raw output in `results/` and findings in [studies](studies/).
+## Evals
 
-## Try one case with and without a skill
+An eval defines a task and the criteria for assessing the agent's work. The [task index](evals/README.md#task-index) covers planning, delegation, code, documentation and agent configuration.
 
-Can Claude spot why [`debouncedFetch`](evals/skills/naming-things/choosing-names/fixtures/debounced-fetch/client.ts) is misleading? Use Node 24+, sign in to Claude Code and [set up the plugin](runners/claude-code/README.md#run-plugin-suites). These commands use paid model calls.
+### Setup
+
+Local evals require Node.js 24 or later, Claude Code credentials and a checkout of [claude-plugins](https://github.com/andreimaxim/claude-plugins) alongside this repository. The [setup guide](runners/claude-code/README.md#run-plugin-suites) covers other checkout locations and historical plugin versions.
 
 ```sh
 npm ci
+bin/eval --help
+```
+
+### Example
+
+The [naming eval](evals/skills/naming-things/choosing-names/) checks whether Claude recognizes that [`debouncedFetch`](evals/skills/naming-things/choosing-names/fixtures/debounced-fetch/client.ts) shares pending requests rather than delaying them. The commands below run the case twice without `naming-things` and twice with the skill available. Both use paid model calls.
+
+```sh
 bin/eval --skill naming-things --task choosing-names --case debounced-fetch --trials 2 --baseline
 bin/eval --skill naming-things --task choosing-names --case debounced-fetch --trials 2
 ```
 
-Read `results/claude/skills/naming-things/comparison.md` to compare the two trials per configuration.
+The report at `results/claude/skills/naming-things/comparison.md` shows whether Claude used the skill and how its answers scored. Each run summary links to the transcripts.
 
-To try the whiteboard eval on a frozen project, [start a fresh Amp thread](runners/amp/README.md).
+## Datasets
+
+A [dataset](datasets/) groups examples that several evals can reuse. For example, the same feature request can serve as input for a design discussion, a technical plan or an implementation.
+
+The [change requests dataset](datasets/change-requests/) contains bug reports and feature requests from nine open-source projects. Each request has a matching [Amp project](projects/) with the code and development environment for the eval.
+
+For each [manual run in Amp](runners/amp/), the agent receives the task prompt and the example's [request.md](datasets/change-requests/lazygit/request.md). The reviewer uses [reference.md](datasets/change-requests/lazygit/reference.md) to check the response against the original change.
+
+## Studies
+
+A [study](studies/) groups experiments around one question. Each experiment tests one configuration across a dataset.
+
+The [Shaping study](studies/shaping-whiteboard-visuals/) compared how two versions of the skill presented design options. Each version ran twice on the Fizzy request and twice on the Lazygit request.
+
+| Shaping instruction | Fizzy | Lazygit |
+| :--- | :--- | :--- |
+| Allow a simpler format | 2 tables | 2 tables |
+| Require an interactive prototype | 2 dropdown prototypes | 2 shortcut prototypes |
+
+The study recorded which formats the agent produced. It didn't measure whether engineers made better design decisions.
+
+`bin/study new <study-name>` creates a study README and an `experiments/` directory for configurations and observations. Raw runs stay in `results/`, which Git ignores.

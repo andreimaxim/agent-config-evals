@@ -4,7 +4,7 @@ A dataset groups examples by **what the agent receives**. Several evals can use 
 
 ## Change requests
 
-Each [change request](change-requests/) pairs a bug report or feature request with the [frozen project](../projects/) of the same name.
+Each [change request](change-requests/) pairs a bug report or feature request with the [Amp project](../projects/) of the same name.
 
 For example, give the agent the [Lazygit request](change-requests/lazygit/request.md) to make `?` toggle help. Keep the [reference](change-requests/lazygit/reference.md) for the reviewer.
 
