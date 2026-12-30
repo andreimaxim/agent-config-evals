@@ -1,6 +1,0 @@
-repository = "rails/rails"
-project = "andrei/agent-config-evals-rails"
-upstream = "6eac06581bf1b0a70053352ea42611d0dfc006c6"
-prepared = "b0b909d3ccc82a55da12b43c0fc0d3c92f87489b"
-pullRequest = 61095
-request = "https://github.com/rails/rails/issues/61093"

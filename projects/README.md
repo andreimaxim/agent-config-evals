@@ -1,6 +1,6 @@
 # Projects
 
-A project provides the codebase and development environment for an [eval](../evals/). Amp hosts the source code. Each directory here identifies the revision used for every run and contains the checks for that environment.
+A project provides the codebase and development environment for an [eval](../evals/). Each Dockerfile checks out the revision before the original change, installs dependencies and runs selected tests with networking disabled.
 
 ## Change requests
 
@@ -10,16 +10,26 @@ The [dataset](../datasets/change-requests/) pairs each project with a bug report
 | :--- | :--- |
 | [DuckDB](duckdb/) | [Incorrect results when filtering queries with multiple window functions](../datasets/change-requests/duckdb/request.md) |
 | [Fizzy](fizzy/) | [Selected users first in filter dropdowns](../datasets/change-requests/fizzy/request.md) |
-| [Gumroad](gumroad/) | [Broken downloads of sales exports, affiliate exports and tax forms](../datasets/change-requests/gumroad/request.md) |
+| [Gitea](gitea/) | [Pinned workflows in the Actions sidebar](../datasets/change-requests/gitea/request.md) |
 | [Kamal](kamal/) | [Missing environment variables in accessory files on some hosts](../datasets/change-requests/kamal/request.md) |
 | [Lazygit](lazygit/) | [A single shortcut to open and close the help menu](../datasets/change-requests/lazygit/request.md) |
 | [Lexxy](lexxy/) | [Links on image attachments](../datasets/change-requests/lexxy/request.md) |
-| [Rails](rails/) | [Incorrect records when eager loading a `has_one` association with an offset](../datasets/change-requests/rails/request.md) |
+| [Memos](memos/) | [Archived memos still allow edits from the card body](../datasets/change-requests/memos/request.md) |
 | [Ruby](ruby/) | [Inconsistent keyword values when forwarding arguments twice](../datasets/change-requests/ruby/request.md) |
+| [T3 Code](t3code/) | [Thread notifications from environments hidden in the sidebar](../datasets/change-requests/t3code/request.md) |
 | [Zed](zed/) | [Dev containers start after `initializeCommand` fails](../datasets/change-requests/zed/request.md) |
 
 ## Setup
 
-Each [project.toml](lazygit/project.toml) records two revisions. `upstream` identifies the code before the original pull request. `prepared` adds one commit that sets up the Amp orb.
+The images target Linux x86-64 and require Docker with BuildKit. From the repository root, these commands build [Kamal](kamal/Dockerfile) and open a shell in a fresh, writable checkout at `/workspace`:
 
-The evaluator runs [baseline.sh](lazygit/baseline.sh) from the root of a clean checkout at `prepared`. The script runs a subset of the project's tests to identify failures that predate the agent's changes.
+```sh
+docker build --platform linux/amd64 -t eval-kamal projects/kamal
+docker run --platform linux/amd64 --rm -it eval-kamal
+```
+
+Each container runs as a non-root user. The agent, credentials and change request stay out of the image.
+
+## Published images
+
+The manual [Publish project images](../.github/workflows/build-images.yml) workflow runs on `main`. It publishes each successful build to GHCR under `ghcr.io/andreimaxim/agent-config-evals/<project>` and tags it with this repository's commit SHA. For repeat runs, record the image digest from the job summary with the experiment. Rebuilding the same commit can produce a different image.

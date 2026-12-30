@@ -1,6 +1,0 @@
-repository = "zed-industries/zed"
-project = "andrei/agent-config-evals-zed"
-upstream = "329ef4875474f3074993e546f7f64034836ef073"
-prepared = "ffb96aa2ca219c2c7126d6b173d789c50c21734a"
-pullRequest = 68289
-request = "https://github.com/zed-industries/zed/issues/66380"

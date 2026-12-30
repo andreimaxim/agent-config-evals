@@ -1,6 +1,0 @@
-repository = "ruby/ruby"
-project = "andrei/agent-config-evals-ruby"
-upstream = "a1f829c0a280cc8c13cd8fd4a595d47d37d65777"
-prepared = "d4669e7c8e322b830a4d45433f34e7fc7ecbab80"
-pullRequest = 21240
-request = "https://bugs.ruby-lang.org/issues/22816"

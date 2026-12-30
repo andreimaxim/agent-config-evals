@@ -30,7 +30,7 @@ The report at `results/claude/skills/naming-things/comparison.md` shows whether 
 
 A [dataset](datasets/) groups examples that several evals can reuse. For example, the same feature request can serve as input for a design discussion, a technical plan or an implementation.
 
-The [change requests dataset](datasets/change-requests/) contains bug reports and feature requests from nine open-source [projects](projects/). Each project provides the code and development environment for the eval.
+The [change requests dataset](datasets/change-requests/) contains bug reports and feature requests from ten open-source [projects](projects/). Each project provides the code and development environment for the eval.
 
 In the [whiteboard exercise](evals/skills/shaping/opening-a-whiteboard-session/), the agent receives the task prompt and a [change request](datasets/change-requests/lazygit/request.md). The reviewer uses the [reference](datasets/change-requests/lazygit/reference.md) to check the response against the original change.
 

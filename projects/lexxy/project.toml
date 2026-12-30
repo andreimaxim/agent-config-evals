@@ -1,6 +1,0 @@
-repository = "basecamp/lexxy"
-project = "andrei/agent-config-evals-lexxy"
-upstream = "8db48197f9003046f9402616f2c1d20ebaee7968"
-prepared = "363a96b5cbe8f6a5a774ae5fc98e2a6661112b01"
-pullRequest = 1272
-request = "https://github.com/basecamp/lexxy/issues/1271"

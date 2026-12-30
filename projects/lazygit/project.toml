@@ -1,6 +1,0 @@
-repository = "jesseduffield/lazygit"
-project = "andrei/agent-config-evals-lazygit"
-upstream = "3fdd1a60e6b5699ab22065048ee2aaaa6929eee7"
-prepared = "eb43e308504b3c950593cfced68ee8e20e0ba7d9"
-pullRequest = 6305
-request = "https://github.com/jesseduffield/lazygit/issues/6229"
