@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -eu
+
+if [[ $# != 2 || $1 != new || ! $2 =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]; then
+  echo 'Usage: bin/study new <study-name>' >&2
+  exit 1
+fi
+
+study="$(dirname "$0")/../studies/$2"
+mkdir "$study"
+mkdir "$study/experiments"
+printf '# %s\n\n## Question\n\n## Experiments\n\n## Findings\n' "${2//-/ }" > "$study/README.md"
+echo "studies/$2/README.md"

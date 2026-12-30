@@ -11,5 +11,5 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["runners/claude/**/*.ts"]
+  "include": ["runners/claude-code/**/*.ts"]
 }

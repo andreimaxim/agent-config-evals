@@ -1,0 +1,1 @@
+Use Shaping to investigate the request below and bring me into the design discussion. Use the prepared checkout, even if the report refers to a moving branch. Work locally without consulting online issues, pull requests or later revisions. Stop after your opening message. Don't implement the final change or publish code.

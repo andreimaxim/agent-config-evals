@@ -1,5 +1,8 @@
 node_modules/
 .amp/
+/results/
+
+# Keep private runs from older checkouts out of Git during migration.
 /skills/*/results/
 /agents/*/results/
 /routing/results/

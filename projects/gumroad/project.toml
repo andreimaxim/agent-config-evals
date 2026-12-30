@@ -1,0 +1,6 @@
+repository = "antiwork/gumroad"
+project = "andrei/agent-config-evals-gumroad"
+upstream = "ecb23f9eaf69c180ccdbd89508d2cfda1440ade8"
+prepared = "4f4f226b2d250a84ed8d955726c5bb5985aded46"
+pullRequest = 9996
+reconstructed = true

@@ -1,0 +1,6 @@
+repository = "basecamp/kamal"
+project = "andrei/agent-config-evals-kamal"
+upstream = "eee0083b38661c3707c6b6052cc89e85038a096c"
+prepared = "67813f41e99738519bcd8f216ad5867b973093ae"
+pullRequest = 1933
+request = "https://github.com/basecamp/kamal/issues/1924"

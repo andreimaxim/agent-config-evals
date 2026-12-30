@@ -1,0 +1,6 @@
+repository = "basecamp/fizzy"
+project = "andrei/agent-config-evals-fizzy"
+upstream = "98ac31f74cdf6e6f5d58d173d49e4f7471a1d148"
+prepared = "4ce5bbfeb8a0d0ab0b96d215abb499e84dc25187"
+pullRequest = 3431
+request = "https://github.com/basecamp/fizzy/issues/2464"

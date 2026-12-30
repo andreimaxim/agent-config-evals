@@ -1,0 +1,6 @@
+repository = "duckdb/duckdb"
+project = "andrei/agent-config-evals-duckdb"
+upstream = "963fdefcd1046f08835a685cf7ededad2c471994"
+prepared = "19565df9d0afe6ceab95df0acf1623b867eea518"
+pullRequest = 30992
+request = "https://github.com/duckdb/duckdb/issues/30948"
