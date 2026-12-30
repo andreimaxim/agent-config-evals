@@ -1,5 +1,4 @@
 requested_at = 2026-12-29T23:05:32Z
-runner = "amp"
 model = "GPT-6.3 Astra"
 repetitions = 2
 instruction = "**Make behavior tangible.** When the user experience is part of the design, build an interactive prototype that lets the user experience the proposed behavior and compare it with the alternatives. Draw on your exploratory experiments to make the interaction realistic."

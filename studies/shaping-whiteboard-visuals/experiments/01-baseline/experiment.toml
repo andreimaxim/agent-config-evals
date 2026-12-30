@@ -1,5 +1,4 @@
 requested_at = 2026-12-29T22:37:30Z
-runner = "amp"
 model = "GPT-6.3 Astra"
 repetitions = 2
 instruction = "**Make behavior tangible.** Turn your exploratory experiments into demonstrations the user can interact with. Let them reproduce the problem, vary inputs, explore alternatives and observe the consequences firsthand. When a simpler representation communicates the same insight more effectively, use it instead."

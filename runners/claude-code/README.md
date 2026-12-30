@@ -34,7 +34,7 @@ Use trusted plugins and fixtures. The runner executes case commands on your mach
 
 ## Layout
 
-Run `bin/eval --help` to list [fixture tasks](lib/targets.ts). For example, `bin/eval --skill shaping --task preparing-a-technical-plan` runs the same cases as `npm run evals -- skills/shaping`. The whiteboard exercise uses [Amp](../amp/) separately.
+Run `bin/eval --help` to list [fixture tasks](lib/targets.ts). For example, `bin/eval --skill shaping --task preparing-a-technical-plan` runs the same cases as `npm run evals -- skills/shaping`.
 
 ```
 evals/<skills-or-agents>/<name>/<task>/

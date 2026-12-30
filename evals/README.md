@@ -33,5 +33,5 @@ An [earlier plugin revision](../runners/claude-code/README.md#run-plugin-suites)
 ## Setup
 
 - [Local evals](../README.md#setup) run cases against sample files and grade the responses automatically. The [naming example](../README.md#example) compares runs with and without a skill.
-- [Project tasks](../runners/amp/) use a fresh thread for each change request. The agent receives the task prompt and the request. A reviewer assesses the response against the task's rubric.
+- The [whiteboard exercise](skills/shaping/opening-a-whiteboard-session/) uses a fresh Claude Code session for each change request. A reviewer assesses the opening against the rubric.
 - [Delegation cases](skills/shaping/README.md#test-one-decision-at-a-time) run without tools. The evaluator gives a fresh session one case's `prompt` and compares the answer with `expected`.

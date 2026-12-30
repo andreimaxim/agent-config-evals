@@ -22,4 +22,4 @@ The [dataset](../datasets/change-requests/) pairs each project with a bug report
 
 Each [project.toml](lazygit/project.toml) records two revisions. `upstream` identifies the code before the original pull request. `prepared` adds one commit that sets up the Amp orb.
 
-Before an [evaluation run](../runners/amp/), the evaluator runs [baseline.sh](lazygit/baseline.sh) in a separate orb at `prepared`. The script runs a subset of the project's tests to identify failures that predate the agent's changes.
+The evaluator runs [baseline.sh](lazygit/baseline.sh) from the root of a clean checkout at `prepared`. The script runs a subset of the project's tests to identify failures that predate the agent's changes.

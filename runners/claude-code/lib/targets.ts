@@ -72,7 +72,7 @@ export async function loadTarget(key: string, task?: string): Promise<EvalTarget
   const target = all.find((t) => t.key === key && (task === undefined || path.basename(t.targetDir) === task));
   if (!target) {
     if (task !== undefined) {
-      throw new Error(`No Claude fixture suite for ${key}/${task}. See bin/eval --help or runners/amp/README.md for manual tasks.`);
+      throw new Error(`No Claude fixture suite for ${key}/${task}. Run bin/eval --help to list supported tasks.`);
     }
     throw new Error(
       `Unknown target "${key}". Available: ${all.map((t) => t.key).join(", ") || "(none)"}`,

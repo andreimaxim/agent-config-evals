@@ -1,6 +1,5 @@
 # Runners
 
-- Use [Claude Code](claude-code/) through the Agent SDK to run and grade local fixture cases.
-- Use [Amp](amp/) to run a project eval manually in a fresh thread.
+The [Claude Code runner](claude-code/) uses the Claude Agent SDK to run and grade fixture cases. `bin/eval --help` lists the supported tasks.
 
-For automated project evals, the plan is to run the Claude Agent SDK inside an Amp orb. The orb supplies the workspace. The eval selects the runner.
+The [whiteboard exercise](../evals/skills/shaping/opening-a-whiteboard-session/) requires a project checkout and human review. `bin/eval` doesn't run it yet.

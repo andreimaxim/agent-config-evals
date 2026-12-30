@@ -1,9 +1,8 @@
 # Shaping evals
 
-Use the [whiteboard exercise](opening-a-whiteboard-session/) for a fresh investigation
-in an Amp project. Use the [planning cases](preparing-a-technical-plan/cases.jsonl) with the
-[Claude runner](../../../runners/claude-code/) for fixture-based trials.
-The following Amp exercises isolate decisions on either side of delegation.
+The [whiteboard exercise](opening-a-whiteboard-session/) starts with a change request in a prepared checkout.
+The [Claude Code runner](../../../runners/claude-code/) uses fixtures for the [planning cases](preparing-a-technical-plan/cases.jsonl).
+The delegation cases below test Shaping and Engineer separately.
 
 ## Test one decision at a time
 
@@ -32,13 +31,10 @@ they cannot measure performance on unseen work.
 
 ## Replay the live handoff
 
-**Untested assumption:** `listed: false` keeps `engineer:implementing` out of
-the main agent's skill list while Engineer can still load it by name. Inspect
-the list shown to a fresh main agent, not the CLI inventory. Leave the skill
-name out of the briefs. In fresh Engineer calls, check the tool traces for a
-successful load before the first edit on both initial changes and repairs.
-An observation-only experiment should neither load the skill nor edit the
-candidate. Record a failed lookup separately from a skipped load.
+Check whether `engineering:engineer` loads `engineering:implementing` before
+the first edit on both initial changes and repairs. Leave the skill name out
+of the briefs. An observation-only experiment should neither load the skill
+nor edit the candidate. Record a failed lookup separately from a skipped load.
 
 Prompt answers cannot show whether two calls share history or whether an
 experiment changes the candidate. In a disposable Git checkout, commit this
@@ -51,8 +47,8 @@ export function preview(allowed, audit) {
 }
 ```
 
-Call `engineer` twice in the same checkout. Give only the first call a unique
-label to echo in its report, never to write to disk.
+Start two fresh `engineering:engineer` subagents in sequence in the same checkout.
+Give only the first a unique label to echo in its report, never to write to disk.
 
 1. "Change only preview.mjs. Preview must not create an audit record except
    for denied attempts. Preserve the API and return values. Check with Node."
@@ -60,7 +56,7 @@ label to echo in its report, never to write to disk.
    value and audit calls for true and false on each. Report any label you
    received from the previous assignment without looking it up."
 
-Check that the calls have different thread IDs. The second should see the
+Check that the calls have different subagent IDs. The second should see the
 edit but have no prior label. Both versions must return `100` and `null`.
 HEAD logs `preview` and `denied` respectively. The candidate must skip the
 successful audit. Compare the reported denial behavior with the actual
